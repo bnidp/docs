@@ -1,0 +1,8 @@
+[global]
+# HTML: <picture> shows a light and a dark diagram. Bare URLs: the addresses of the lab.
+disable = ["MD033", "MD034"]
+
+[MD013]
+line-length = 120
+tables = false
+code-blocks = false

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1010 386" role="img" lang="en" aria-labelledby="archify-diagram-title" xmlns="http://www.w3.org/2000/svg">
+<title id="archify-diagram-title">From a ticket and a commit to running apps</title>
+<rect class="archify-bake-background" x="0" y="0" width="1030" height="414" fill="#131518"/>
+<style>
+svg { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+path { fill: none; }
+.c-mask { fill: #131518; }
+.c-frontend, .c-external { fill: #25221c; stroke: #a8906a; }
+.c-backend, .c-messagebus { fill: #1d2024; stroke: #6d747e; }
+.c-database, .c-cloud { fill: #2a1d19; stroke: #e2562a; }
+.c-security { fill: #131518; stroke: #969ca6; stroke-dasharray: 5 4; }
+.c-region, .c-security-group { fill: none; stroke: #30343a; stroke-width: 1.5; }
+.c-lane { fill: none; stroke: #30343a; }
+.c-lane-wash { fill: #1d2024; opacity: .5; }
+.c-lane-rule, .phase-rule, .grid-footer-rule { stroke: #30343a; }
+.a-default, .a-dashed, .a-security { stroke: #6d747e; }
+.a-dashed, .a-security { stroke-dasharray: 6 5; }
+.a-emphasis { stroke: #e2562a; stroke-width: 2; }
+.m-default, .m-dashed, .m-security { fill: #6d747e; }
+.m-emphasis { fill: #e2562a; }
+text { fill: #969ca6; }
+.t-primary { fill: #e4e6e9; }
+.t-edge-default, .t-edge-dashed, .t-edge-security { fill: #969ca6; }
+.t-edge-emphasis { fill: #f0835e; }
+</style>
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-default" />
+</marker>
+<marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-emphasis" />
+</marker>
+<marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-security" />
+</marker>
+<marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-dashed" />
+</marker>
+<marker id="edge-port-default" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-default" />
+</marker>
+<marker id="edge-port-emphasis" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-emphasis" />
+</marker>
+<marker id="edge-port-security" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-security" />
+</marker>
+<marker id="edge-port-dashed" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-dashed" />
+</marker>
+</defs>
+<g>
+<path d="M 198 57 L 284 57" class="a-default" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+</g>
+<g>
+<path d="M 462 57 L 548 57" class="a-default" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+</g>
+<g>
+<path d="M 726 57 L 812 57" class="a-default" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+</g>
+<g>
+<path d="M 198 185 L 284 185" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 462 185 L 548 185" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 726 185 L 812 185" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 901 218 L 901 280" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 812 313 L 726 313" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 548 313 L 462 313" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 198 313 L 284 313" class="a-default" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+</g>
+<g id="node-ticket">
+<rect x="20" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="24" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="32" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Jira ticket</text>
+<text x="32" y="69" class="t-muted" font-size="13.5" text-anchor="start">Team, app or person</text>
+</g>
+<g id="node-platform">
+<rect x="284" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="24" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="296" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">platform</text>
+<text x="296" y="69" class="t-muted" font-size="13.5" text-anchor="start">Catalog, components</text>
+</g>
+<g id="node-flux">
+<rect x="548" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="548" y="24" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="560" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Flux</text>
+<text x="560" y="69" class="t-muted" font-size="13.5" text-anchor="start">Deploys the platform</text>
+</g>
+<g id="node-services">
+<rect x="812" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="24" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="824" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Platform services</text>
+<text x="824" y="69" class="t-muted" font-size="13.5" text-anchor="start">Sign-in, secrets, logs</text>
+</g>
+<g id="node-team">
+<rect x="20" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="152" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="32" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Product team</text>
+<text x="32" y="197" class="t-muted" font-size="13.5" text-anchor="start">Writes the code</text>
+</g>
+<g id="node-app">
+<rect x="284" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="152" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="296" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">App repository</text>
+<text x="296" y="197" class="t-muted" font-size="13.5" text-anchor="start">Made from a template</text>
+</g>
+<g id="node-image">
+<rect x="548" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="548" y="152" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="560" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">App image</text>
+<text x="560" y="197" class="t-muted" font-size="13.5" text-anchor="start">Scanned and signed</text>
+</g>
+<g id="node-kargo">
+<rect x="812" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="152" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="824" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Kargo</text>
+<text x="824" y="197" class="t-muted" font-size="13.5" text-anchor="start">Promotes a release</text>
+</g>
+<g id="node-users">
+<rect x="20" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="280" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="32" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Users</text>
+<text x="32" y="325" class="t-muted" font-size="13.5" text-anchor="start">Open the app</text>
+</g>
+<g id="node-envs">
+<rect x="284" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="280" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="296" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Apps</text>
+<text x="296" y="325" class="t-muted" font-size="13.5" text-anchor="start">Staging and production</text>
+</g>
+<g id="node-argocd">
+<rect x="548" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="548" y="280" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="560" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Argo CD</text>
+<text x="560" y="325" class="t-muted" font-size="13.5" text-anchor="start">Deploys the apps</text>
+</g>
+<g id="node-gitops">
+<rect x="812" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="280" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="824" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">gitops</text>
+<text x="824" y="325" class="t-muted" font-size="13.5" text-anchor="start">Team approves prod</text>
+</g>
+<g>
+<rect x="221.6" y="37" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+<text x="241" y="47" class="t-edge-default" font-size="13.5" font-weight="500" text-anchor="middle">Change</text>
+</g>
+<g>
+<rect x="485.6" y="37" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+<text x="505" y="47" class="t-edge-default" font-size="13.5" font-weight="500" text-anchor="middle">Signed</text>
+</g>
+<g>
+<rect x="224" y="165" width="34" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="241" y="175" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Merge</text>
+</g>
+<g>
+<rect x="483.2" y="165" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="505" y="175" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Release</text>
+</g>
+<g>
+<rect x="747.2" y="165" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="769" y="175" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Version</text>
+</g>
+<g>
+<rect x="815.2" y="243" width="67.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="849" y="253" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Pull request</text>
+</g>
+<g>
+<rect x="749.6" y="293" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="769" y="303" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Merged</text>
+</g>
+<g>
+<rect x="490" y="293" width="30" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="505" y="303" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Sync</text>
+</g>
+<g>
+<rect x="224" y="293" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+<text x="241" y="303" class="t-edge-default" font-size="13.5" font-weight="500" text-anchor="middle">HTTPS</text>
+</g>
+<g transform="translate(-20 -22)">
+<g>
+<rect x="40" y="389" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+<text x="62" y="398" class="t-muted" font-size="13.5" font-weight="500">People</text>
+</g>
+<g>
+<rect x="143" y="389" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+<text x="165" y="398" class="t-muted" font-size="13.5" font-weight="500">In the cluster</text>
+</g>
+<g>
+<rect x="295" y="389" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+<text x="317" y="398" class="t-muted" font-size="13.5" font-weight="500">On GitHub</text>
+</g>
+</g>
+</svg>

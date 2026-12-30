@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1010 386" role="img" lang="en" aria-labelledby="archify-diagram-title" xmlns="http://www.w3.org/2000/svg">
+<title id="archify-diagram-title">How metrics, logs, scans and cost reach a team</title>
+<rect class="archify-bake-background" x="0" y="0" width="1030" height="414" fill="#131518"/>
+<style>
+svg { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+path { fill: none; }
+.c-mask { fill: #131518; }
+.c-frontend, .c-external { fill: #25221c; stroke: #a8906a; }
+.c-backend, .c-messagebus { fill: #1d2024; stroke: #6d747e; }
+.c-database, .c-cloud { fill: #2a1d19; stroke: #e2562a; }
+.c-security { fill: #131518; stroke: #969ca6; stroke-dasharray: 5 4; }
+.c-region, .c-security-group { fill: none; stroke: #30343a; stroke-width: 1.5; }
+.c-lane { fill: none; stroke: #30343a; }
+.c-lane-wash { fill: #1d2024; opacity: .5; }
+.c-lane-rule, .phase-rule, .grid-footer-rule { stroke: #30343a; }
+.a-default, .a-dashed, .a-security { stroke: #6d747e; }
+.a-dashed, .a-security { stroke-dasharray: 6 5; }
+.a-emphasis { stroke: #e2562a; stroke-width: 2; }
+.m-default, .m-dashed, .m-security { fill: #6d747e; }
+.m-emphasis { fill: #e2562a; }
+text { fill: #969ca6; }
+.t-primary { fill: #e4e6e9; }
+.t-edge-default, .t-edge-dashed, .t-edge-security { fill: #969ca6; }
+.t-edge-emphasis { fill: #f0835e; }
+</style>
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-default" />
+</marker>
+<marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-emphasis" />
+</marker>
+<marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-security" />
+</marker>
+<marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-dashed" />
+</marker>
+<marker id="edge-port-default" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-default" />
+</marker>
+<marker id="edge-port-emphasis" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-emphasis" />
+</marker>
+<marker id="edge-port-security" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-security" />
+</marker>
+<marker id="edge-port-dashed" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-dashed" />
+</marker>
+</defs>
+<g>
+<path d="M 198 57 L 284 57" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 198 176.95 L 284 176.95" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 198 313 L 229 313 Q 241 313 241 301 L 241 204 Q 241 192 253 192 L 284 192" class="a-default" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+</g>
+<g>
+<path d="M 462 74 L 552 74 Q 564 74 564 86 L 564 152" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 462 194.1 L 548 194.1" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 710 152 L 710 86 Q 710 74 722 74 L 812 74" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 726 194.1 L 812 194.1" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 373 280 L 373 218" class="a-default" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+</g>
+<g id="node-logs">
+<rect x="20" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="24" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="32" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Pods</text>
+<text x="32" y="69" class="t-muted" font-size="13.5" text-anchor="start">Logs and events</text>
+</g>
+<g id="node-vl">
+<rect x="284" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="24" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="296" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">VictoriaLogs</text>
+<text x="296" y="69" class="t-muted" font-size="13.5" text-anchor="start">Keeps 7 days</text>
+</g>
+<g id="node-apps">
+<rect x="20" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="152" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="32" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Apps and cluster</text>
+<text x="32" y="197" class="t-muted" font-size="13.5" text-anchor="start">Metrics</text>
+</g>
+<g id="node-vm">
+<rect x="284" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="152" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="296" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">VictoriaMetrics</text>
+<text x="296" y="197" class="t-muted" font-size="13.5" text-anchor="start">Keeps 7 days</text>
+</g>
+<g id="node-filter">
+<rect x="548" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="548" y="152" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="560" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Team filter</text>
+<text x="560" y="197" class="t-muted" font-size="13.5" text-anchor="start">vmauth, kargo-bridge</text>
+</g>
+<g id="node-grafana">
+<rect x="812" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="24" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="824" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Grafana</text>
+<text x="824" y="69" class="t-muted" font-size="13.5" text-anchor="start">Dashboard Team</text>
+</g>
+<g id="node-argocd">
+<rect x="812" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="152" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="824" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Argo CD</text>
+<text x="824" y="197" class="t-muted" font-size="13.5" text-anchor="start">Tab Metrics &amp; Logs</text>
+</g>
+<g id="node-trivy">
+<rect x="20" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="280" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="32" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Trivy, OpenCost</text>
+<text x="32" y="325" class="t-muted" font-size="13.5" text-anchor="start">Scans and cost</text>
+</g>
+<g id="node-vmalert">
+<rect x="284" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="280" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="296" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">vmalert</text>
+<text x="296" y="325" class="t-muted" font-size="13.5" text-anchor="start">Checks alert rules</text>
+</g>
+<g>
+<rect x="323.6" y="243" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+<text x="343" y="253" class="t-edge-default" font-size="13.5" font-weight="500" text-anchor="middle">Alerts</text>
+</g>
+<g transform="translate(-20 -22)">
+<g>
+<rect x="40" y="389" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+<text x="62" y="398" class="t-muted" font-size="13.5" font-weight="500">What a team opens</text>
+</g>
+<g>
+<rect x="211" y="389" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+<text x="233" y="398" class="t-muted" font-size="13.5" font-weight="500">Sources and stores</text>
+</g>
+<g>
+<rect x="388" y="389" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+<text x="410" y="398" class="t-muted" font-size="13.5" font-weight="500">Shows only your team</text>
+</g>
+</g>
+</svg>
