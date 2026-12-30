@@ -27,7 +27,8 @@ An installation without Jira uses
 
 ## 2. Sign in
 
-1. You get a Jira ticket that only you can see. Its link opens Kanidm, where you set a password or a passkey. The link
+1. You get a Jira ticket that only you can see. Its link opens Kanidm. Add a passkey, or set a
+   password and add a code from an authenticator app (TOTP), then save. A password alone is not accepted. The link
    works once, for one hour. For a new one, write `/reset-login` on the ticket.
 2. If you are new in the GitHub organization, accept the invitation that GitHub mails to you.
 3. Open https://argocd.lab.localhost and sign in with Kanidm. Kargo and Grafana use the same account.
