@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "From a commit to production",
+    "locale": "en",
+    "output": "delivery.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "People"
+        },
+        "backend": {
+          "label": "In the cluster"
+        },
+        "database": {
+          "label": "On GitHub"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      20,
+      24
+    ],
+    "cols": 4,
+    "cellW": 178,
+    "cellH": 66,
+    "gapX": 86,
+    "gapY": 62
+  },
+  "components": [
+    {
+      "id": "pr",
+      "type": "database",
+      "icon": "none",
+      "label": "Pull request",
+      "sublabel": "CI checks the app",
+      "row": 0,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "relpr",
+      "type": "database",
+      "icon": "none",
+      "label": "Release PR",
+      "sublabel": "From release-please",
+      "row": 0,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "image",
+      "type": "database",
+      "icon": "none",
+      "label": "App image",
+      "sublabel": "Built, scanned, signed",
+      "row": 0,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "staging",
+      "type": "backend",
+      "icon": "none",
+      "label": "Staging",
+      "sublabel": "Deployed by itself",
+      "row": 0,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "preview",
+      "type": "backend",
+      "icon": "none",
+      "label": "Preview",
+      "sublabel": "An address of its own",
+      "row": 1,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "canary",
+      "type": "backend",
+      "icon": "none",
+      "label": "Canary in prod",
+      "sublabel": "20 %, 50 %, 100 %",
+      "row": 1,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Approval",
+      "sublabel": "By the owning team",
+      "row": 1,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "promote",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Promote",
+      "sublabel": "In Argo CD or Kargo",
+      "row": 1,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "back",
+      "type": "backend",
+      "icon": "none",
+      "label": "Version before",
+      "sublabel": "Gets all traffic again",
+      "row": 2,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "prod",
+      "type": "backend",
+      "icon": "none",
+      "label": "Production",
+      "sublabel": "Runs the new version",
+      "row": 2,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "pr",
+      "to": "preview",
+      "label": "Label",
+      "variant": "dashed",
+      "labelAt": [
+        82,
+        125
+      ]
+    },
+    {
+      "id": "e1",
+      "from": "pr",
+      "to": "relpr",
+      "label": "Merge",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "relpr",
+      "to": "image",
+      "label": "Merge",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "image",
+      "to": "staging",
+      "label": "Kargo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "staging",
+      "to": "promote",
+      "label": "You decide",
+      "variant": "emphasis",
+      "labelAt": [
+        856,
+        125
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "promote",
+      "to": "approve",
+      "label": "PR",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "approve",
+      "to": "canary",
+      "label": "Merge",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "canary",
+      "to": "prod",
+      "label": "Healthy",
+      "variant": "emphasis",
+      "labelAt": [
+        338,
+        253
+      ]
+    },
+    {
+      "id": "e8",
+      "from": "canary",
+      "to": "back",
+      "label": "Errors",
+      "variant": "dashed"
+    }
+  ]
+}

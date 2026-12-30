@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How metrics, logs, scans and cost reach a team",
+    "locale": "en",
+    "output": "monitoring.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "What a team opens"
+        },
+        "backend": {
+          "label": "Sources and stores"
+        },
+        "database": {
+          "label": "Shows only your team"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      20,
+      24
+    ],
+    "cols": 4,
+    "cellW": 178,
+    "cellH": 66,
+    "gapX": 86,
+    "gapY": 62
+  },
+  "components": [
+    {
+      "id": "logs",
+      "type": "backend",
+      "icon": "none",
+      "label": "Pods",
+      "sublabel": "Logs and events",
+      "row": 0,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "vl",
+      "type": "backend",
+      "icon": "none",
+      "label": "VictoriaLogs",
+      "sublabel": "Keeps 7 days",
+      "row": 0,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "apps",
+      "type": "backend",
+      "icon": "none",
+      "label": "Apps and cluster",
+      "sublabel": "Metrics",
+      "row": 1,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "vm",
+      "type": "backend",
+      "icon": "none",
+      "label": "VictoriaMetrics",
+      "sublabel": "Keeps 7 days",
+      "row": 1,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "filter",
+      "type": "database",
+      "icon": "none",
+      "label": "Team filter",
+      "sublabel": "vmauth, kargo-bridge",
+      "row": 1,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "grafana",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Grafana",
+      "sublabel": "Dashboard Team",
+      "row": 0,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "argocd",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Argo CD",
+      "sublabel": "Tab Metrics & Logs",
+      "row": 1,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "trivy",
+      "type": "backend",
+      "icon": "none",
+      "label": "Trivy, OpenCost",
+      "sublabel": "Scans and cost",
+      "row": 2,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "vmalert",
+      "type": "backend",
+      "icon": "none",
+      "label": "vmalert",
+      "sublabel": "Checks alert rules",
+      "row": 2,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "logs",
+      "to": "vl",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e1",
+      "from": "apps",
+      "to": "vm",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "trivy",
+      "to": "vm"
+    },
+    {
+      "id": "e3",
+      "from": "vl",
+      "to": "filter",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "vm",
+      "to": "filter",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "filter",
+      "to": "grafana",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "filter",
+      "to": "argocd",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "vmalert",
+      "to": "vm",
+      "label": "Alerts",
+      "labelAt": [
+        343,
+        253
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "A request through Jira",
+    "locale": "en",
+    "output": "request.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "People and Jira"
+        },
+        "backend": {
+          "label": "In the cluster"
+        },
+        "database": {
+          "label": "On GitHub"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      20,
+      24
+    ],
+    "cols": 4,
+    "cellW": 178,
+    "cellH": 66,
+    "gapX": 86,
+    "gapY": 62
+  },
+  "components": [
+    {
+      "id": "approver",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Platform team",
+      "sublabel": "Approves or rejects",
+      "row": 0,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "ticket",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Jira ticket",
+      "sublabel": "A form or a command",
+      "row": 1,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "icon": "none",
+      "label": "jira-service",
+      "sublabel": "Checks the request",
+      "row": 1,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "workflow",
+      "type": "database",
+      "icon": "none",
+      "label": "Workflow",
+      "sublabel": "Checks again, runs CI",
+      "row": 1,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "platform",
+      "type": "database",
+      "icon": "none",
+      "label": "platform",
+      "sublabel": "The catalog changes",
+      "row": 1,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "flux",
+      "type": "backend",
+      "icon": "none",
+      "label": "Flux",
+      "sublabel": "Applies the catalog",
+      "row": 2,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "made",
+      "type": "backend",
+      "icon": "none",
+      "label": "Your team",
+      "sublabel": "Namespaces, repository",
+      "row": 2,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "done",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Ticket is closed",
+      "sublabel": "With the links",
+      "row": 2,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "signin",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Sign-in ticket",
+      "sublabel": "For each new person",
+      "row": 2,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "ticket",
+      "to": "service",
+      "label": "Read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e1",
+      "from": "approver",
+      "to": "service",
+      "label": "/approve, if needed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        442,
+        125
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "service",
+      "to": "workflow",
+      "label": "Signed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "workflow",
+      "to": "platform",
+      "label": "Merge",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "platform",
+      "to": "flux",
+      "label": "Signed artifact",
+      "variant": "emphasis",
+      "labelAt": [
+        842,
+        253
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "flux",
+      "to": "made",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "made",
+      "to": "done",
+      "label": "Ready",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "done",
+      "to": "signin"
+    }
+  ]
+}

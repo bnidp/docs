@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1010 386" role="img" lang="en" aria-labelledby="archify-diagram-title" xmlns="http://www.w3.org/2000/svg">
+<title id="archify-diagram-title">From a commit to production</title>
+<rect class="archify-bake-background" x="0" y="0" width="1030" height="414" fill="#131518"/>
+<style>
+svg { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+path { fill: none; }
+.c-mask { fill: #131518; }
+.c-frontend, .c-external { fill: #25221c; stroke: #a8906a; }
+.c-backend, .c-messagebus { fill: #1d2024; stroke: #6d747e; }
+.c-database, .c-cloud { fill: #2a1d19; stroke: #e2562a; }
+.c-security { fill: #131518; stroke: #969ca6; stroke-dasharray: 5 4; }
+.c-region, .c-security-group { fill: none; stroke: #30343a; stroke-width: 1.5; }
+.c-lane { fill: none; stroke: #30343a; }
+.c-lane-wash { fill: #1d2024; opacity: .5; }
+.c-lane-rule, .phase-rule, .grid-footer-rule { stroke: #30343a; }
+.a-default, .a-dashed, .a-security { stroke: #6d747e; }
+.a-dashed, .a-security { stroke-dasharray: 6 5; }
+.a-emphasis { stroke: #e2562a; stroke-width: 2; }
+.m-default, .m-dashed, .m-security { fill: #6d747e; }
+.m-emphasis { fill: #e2562a; }
+text { fill: #969ca6; }
+.t-primary { fill: #e4e6e9; }
+.t-edge-default, .t-edge-dashed, .t-edge-security { fill: #969ca6; }
+.t-edge-emphasis { fill: #f0835e; }
+</style>
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-default" />
+</marker>
+<marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-emphasis" />
+</marker>
+<marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-security" />
+</marker>
+<marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="9 3.5, 4.06 0.17, 3.55 0.06, 3.11 0.35, 3.01 0.86, 3.3 1.29, 6.57 3.5, 3.3 5.71, 3.01 6.14, 3.11 6.65, 3.55 6.94, 4.06 6.83" class="m-dashed" />
+</marker>
+<marker id="edge-port-default" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-default" />
+</marker>
+<marker id="edge-port-emphasis" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-emphasis" />
+</marker>
+<marker id="edge-port-security" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-security" />
+</marker>
+<marker id="edge-port-dashed" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+<circle cx="3" cy="3" r="2.4" class="m-dashed" />
+</marker>
+</defs>
+<g>
+<path d="M 109 90 L 109 152" class="a-dashed" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
+</g>
+<g>
+<path d="M 198 57 L 284 57" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 462 57 L 548 57" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 726 57 L 812 57" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 901 90 L 901 152" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 812 185 L 726 185" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 548 185 L 462 185" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 373 218 L 373 280" class="a-emphasis" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+</g>
+<g>
+<path d="M 284 185 L 253 185 Q 241 185 241 197 L 241 301 Q 241 313 229 313 L 198 313" class="a-dashed" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
+</g>
+<g id="node-pr">
+<rect x="20" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="24" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="32" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Pull request</text>
+<text x="32" y="69" class="t-muted" font-size="13.5" text-anchor="start">CI checks the app</text>
+</g>
+<g id="node-relpr">
+<rect x="284" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="24" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="296" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Release PR</text>
+<text x="296" y="69" class="t-muted" font-size="13.5" text-anchor="start">From release-please</text>
+</g>
+<g id="node-image">
+<rect x="548" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="548" y="24" width="178" height="66" rx="8" class="c-database" stroke-width="1.5"/>
+<text x="560" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">App image</text>
+<text x="560" y="69" class="t-muted" font-size="13.5" text-anchor="start">Built, scanned, signed</text>
+</g>
+<g id="node-staging">
+<rect x="812" y="24" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="24" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="824" y="52.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Staging</text>
+<text x="824" y="69" class="t-muted" font-size="13.5" text-anchor="start">Deployed by itself</text>
+</g>
+<g id="node-preview">
+<rect x="20" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="152" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="32" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Preview</text>
+<text x="32" y="197" class="t-muted" font-size="13.5" text-anchor="start">An address of its own</text>
+</g>
+<g id="node-canary">
+<rect x="284" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="152" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="296" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Canary in prod</text>
+<text x="296" y="197" class="t-muted" font-size="13.5" text-anchor="start">20 %, 50 %, 100 %</text>
+</g>
+<g id="node-approve">
+<rect x="548" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="548" y="152" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="560" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Approval</text>
+<text x="560" y="197" class="t-muted" font-size="13.5" text-anchor="start">By the owning team</text>
+</g>
+<g id="node-promote">
+<rect x="812" y="152" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="812" y="152" width="178" height="66" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="824" y="180.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Promote</text>
+<text x="824" y="197" class="t-muted" font-size="13.5" text-anchor="start">In Argo CD or Kargo</text>
+</g>
+<g id="node-back">
+<rect x="20" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="20" y="280" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="32" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Version before</text>
+<text x="32" y="325" class="t-muted" font-size="13.5" text-anchor="start">Gets all traffic again</text>
+</g>
+<g id="node-prod">
+<rect x="284" y="280" width="178" height="66" rx="8" class="c-mask"/>
+<rect x="284" y="280" width="178" height="66" rx="8" class="c-backend" stroke-width="1.5"/>
+<text x="296" y="308.5" class="t-primary" font-size="17" font-weight="600" text-anchor="start">Production</text>
+<text x="296" y="325" class="t-muted" font-size="13.5" text-anchor="start">Runs the new version</text>
+</g>
+<g>
+<rect x="65" y="115" width="34" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
+<text x="82" y="125" class="t-edge-dashed" font-size="13.5" font-weight="500" text-anchor="middle">Label</text>
+</g>
+<g>
+<rect x="224" y="37" width="34" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="241" y="47" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Merge</text>
+</g>
+<g>
+<rect x="488" y="37" width="34" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="505" y="47" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Merge</text>
+</g>
+<g>
+<rect x="752" y="37" width="34" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="769" y="47" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Kargo</text>
+</g>
+<g>
+<rect x="827" y="115" width="58" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="856" y="125" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">You decide</text>
+</g>
+<g>
+<rect x="754" y="165" width="30" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="769" y="175" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">PR</text>
+</g>
+<g>
+<rect x="488" y="165" width="34" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="505" y="175" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Merge</text>
+</g>
+<g>
+<rect x="316.2" y="243" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+<text x="338" y="253" class="t-edge-emphasis" font-size="13.5" font-weight="500" text-anchor="middle">Healthy</text>
+</g>
+<g>
+<rect x="221.6" y="229" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
+<text x="241" y="239" class="t-edge-dashed" font-size="13.5" font-weight="500" text-anchor="middle">Errors</text>
+</g>
+<g transform="translate(-20 -22)">
+<g>
+<rect x="40" y="389" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+<text x="62" y="398" class="t-muted" font-size="13.5" font-weight="500">People</text>
+</g>
+<g>
+<rect x="143" y="389" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+<text x="165" y="398" class="t-muted" font-size="13.5" font-weight="500">In the cluster</text>
+</g>
+<g>
+<rect x="295" y="389" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+<text x="317" y="398" class="t-muted" font-size="13.5" font-weight="500">On GitHub</text>
+</g>
+</g>
+</svg>

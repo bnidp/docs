@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "What a request to an app passes",
+    "locale": "en",
+    "output": "traffic.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Outside the cluster"
+        },
+        "backend": {
+          "label": "In the cluster"
+        },
+        "database": {
+          "label": "Your app"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      20,
+      24
+    ],
+    "cols": 4,
+    "cellW": 178,
+    "cellH": 66,
+    "gapX": 86,
+    "gapY": 62
+  },
+  "components": [
+    {
+      "id": "caller",
+      "type": "backend",
+      "icon": "none",
+      "label": "A calling app",
+      "sublabel": "Listed under calledBy",
+      "row": 0,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "browser",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Browser",
+      "sublabel": "<app>.lab.localhost",
+      "row": 1,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "icon": "none",
+      "label": "Gateway",
+      "sublabel": "TLS ends here",
+      "row": 1,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "app",
+      "type": "database",
+      "icon": "none",
+      "label": "Your app",
+      "sublabel": "Stable and canary",
+      "row": 1,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "db",
+      "type": "backend",
+      "icon": "none",
+      "label": "Database",
+      "sublabel": "PostgreSQL, 5432",
+      "row": 1,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "other",
+      "type": "backend",
+      "icon": "none",
+      "label": "An app you call",
+      "sublabel": "Listed under calls",
+      "row": 0,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "host",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Internet host",
+      "sublabel": "Listed under internet",
+      "row": 2,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "secret",
+      "type": "backend",
+      "icon": "none",
+      "label": "Secret files",
+      "sublabel": "Come from OpenBao",
+      "row": 2,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "browser",
+      "to": "gateway",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e1",
+      "from": "gateway",
+      "to": "app",
+      "label": "HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "db",
+      "label": "SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "caller",
+      "to": "app",
+      "label": "HTTP",
+      "labelAt": [
+        612,
+        125
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "app",
+      "to": "other",
+      "label": "HTTP"
+    },
+    {
+      "id": "e5",
+      "from": "app",
+      "to": "host",
+      "label": "Port 443"
+    },
+    {
+      "id": "e6",
+      "from": "secret",
+      "to": "app",
+      "label": "Mounted"
+    }
+  ]
+}

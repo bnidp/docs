@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "From a ticket and a commit to running apps",
+    "locale": "en",
+    "output": "overview.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "People"
+        },
+        "backend": {
+          "label": "In the cluster"
+        },
+        "database": {
+          "label": "On GitHub"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      20,
+      24
+    ],
+    "cols": 4,
+    "cellW": 178,
+    "cellH": 66,
+    "gapX": 86,
+    "gapY": 62
+  },
+  "components": [
+    {
+      "id": "ticket",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Jira ticket",
+      "sublabel": "Team, app or person",
+      "row": 0,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "platform",
+      "type": "database",
+      "icon": "none",
+      "label": "platform",
+      "sublabel": "Catalog, components",
+      "row": 0,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "flux",
+      "type": "backend",
+      "icon": "none",
+      "label": "Flux",
+      "sublabel": "Deploys the platform",
+      "row": 0,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "services",
+      "type": "backend",
+      "icon": "none",
+      "label": "Platform services",
+      "sublabel": "Sign-in, secrets, logs",
+      "row": 0,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "team",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Product team",
+      "sublabel": "Writes the code",
+      "row": 1,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "app",
+      "type": "database",
+      "icon": "none",
+      "label": "App repository",
+      "sublabel": "Made from a template",
+      "row": 1,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "image",
+      "type": "database",
+      "icon": "none",
+      "label": "App image",
+      "sublabel": "Scanned and signed",
+      "row": 1,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "kargo",
+      "type": "backend",
+      "icon": "none",
+      "label": "Kargo",
+      "sublabel": "Promotes a release",
+      "row": 1,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "users",
+      "type": "frontend",
+      "icon": "none",
+      "label": "Users",
+      "sublabel": "Open the app",
+      "row": 2,
+      "col": 0,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "envs",
+      "type": "backend",
+      "icon": "none",
+      "label": "Apps",
+      "sublabel": "Staging and production",
+      "row": 2,
+      "col": 1,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "argocd",
+      "type": "backend",
+      "icon": "none",
+      "label": "Argo CD",
+      "sublabel": "Deploys the apps",
+      "row": 2,
+      "col": 2,
+      "size": [
+        178,
+        66
+      ]
+    },
+    {
+      "id": "gitops",
+      "type": "database",
+      "icon": "none",
+      "label": "gitops",
+      "sublabel": "Team approves prod",
+      "row": 2,
+      "col": 3,
+      "size": [
+        178,
+        66
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "ticket",
+      "to": "platform",
+      "label": "Change"
+    },
+    {
+      "id": "e1",
+      "from": "platform",
+      "to": "flux",
+      "label": "Signed"
+    },
+    {
+      "id": "e2",
+      "from": "flux",
+      "to": "services"
+    },
+    {
+      "id": "e3",
+      "from": "team",
+      "to": "app",
+      "label": "Merge",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "app",
+      "to": "image",
+      "label": "Release",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "image",
+      "to": "kargo",
+      "label": "Version",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "kargo",
+      "to": "gitops",
+      "label": "Pull request",
+      "variant": "emphasis",
+      "labelAt": [
+        849,
+        253
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "gitops",
+      "to": "argocd",
+      "label": "Merged",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "argocd",
+      "to": "envs",
+      "label": "Sync",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "users",
+      "to": "envs",
+      "label": "HTTPS"
+    }
+  ]
+}
