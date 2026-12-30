@@ -60,8 +60,8 @@ Argo CD until the next version. Fix the problem and release again.
 
 ## Take a version back
 
-Promote the older version again, first to staging, then to prod. Nothing is built again; prod needs the same approval
-as always.
+Promote the older version to prod again, in Argo CD or Kargo. It was in staging before, so nothing is built or tested
+again; prod needs the same approval as always. Nobody has done this in the lab yet.
 
 A database does not go back with the app. So let a migration only add things, and remove old columns in a later
 release. If data is lost, [restore the database](operations.md#restore-a-database).
