@@ -1,7 +1,7 @@
 # Monitoring
 
-This page shows where to find the metrics, logs, alerts, vulnerabilities and cost of your app. You set up nothing: the
-platform collects them from every app.
+This page shows where to find the metrics, logs, traces, alerts, vulnerabilities and cost of your app. You
+set up nothing: the platform collects them from every app.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/monitoring-dark.svg">
@@ -35,7 +35,7 @@ Open https://grafana.lab.localhost, dashboard **Team**, and choose environment a
 - memory and CPU next to what the app requests, and the use of the quota
 - the cost of the team and of each app
 
-For questions of your own, use **Explore** with the data source `Metrics` or `Logs`:
+For questions of your own, use **Explore** with the data source `Metrics`, `Logs` or `Traces`:
 
 | Query | Finds |
 |---|---|
@@ -56,6 +56,27 @@ are the same for everybody and come from Git. Admins of the team add what they l
 An alert of your own shows in Grafana and goes nowhere: this lab sends no messages.
 
 All of it is backed up. When a team leaves the platform, its place is deleted, and stays in the backup for 14 days.
+
+## Traces: where a request spent its time
+
+A trace shows one request, call by call, through all apps of your team. An app from a template sends its traces without
+any setting. Three ways to one:
+
+- **Dashboard Team**, section **Traces**: the requests of the app that failed or took a second and longer.
+- **From a log line.** Open the line in Grafana and choose **Traces**. In Argo CD, click on its `trace_id`.
+- **Argo CD**, the app, **Details**, link **Traces of the app**: all of the last hour.
+
+From a trace, **Related logs** shows the lines of all your apps about the same request.
+
+A call to an app of another team shows as `→ team <team>`, with its duration and status. What happened there you do not
+see, and they do not see your part. The trace ID is the same for both teams, so give it to them when you ask.
+
+A trace is there about a minute after its request, and for 3 days. If your apps have a lot of traffic, the platform
+keeps only some of them, failed and slow ones first. How it works:
+[Traces](https://github.com/bnidp/platform/blob/main/docs/contracts.md#traces).
+
+If your app does not come from a template, add the OpenTelemetry SDK of its language. The platform sets the variables
+`OTEL_*` that it reads. Put no secrets and no personal data into a span.
 
 ## Metrics of your own
 
