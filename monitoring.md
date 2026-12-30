@@ -11,14 +11,20 @@ platform collects them from every app.
 ## One app: Argo CD
 
 Open the app in https://argocd.lab.localhost and choose the tab **Metrics & Logs**. It shows this app in this
-environment, for the last hour up to 7 days:
+environment, in five views:
 
-- requests, errors, duration, CPU, memory and restarts
-- logs and events
-- vulnerabilities of the image that runs, each critical and high one by name
-- cost
+| View | Shows |
+|---|---|
+| Overview | alerts of your team in all environments, with a link that says what to do, and how much of the quota is used |
+| Metrics | requests, errors, duration, cost, and CPU, memory, restarts and network of each pod |
+| Logs | the newest 200 lines. The search looks through all lines of the time range |
+| Events | what Kubernetes says about the app, with the same search |
+| Vulnerabilities | what is known about the image that runs, and secrets that were left in it |
 
-The tab loads when you open it and when you press **Reload**.
+Choose a time from the last hour up to 7 days. A view loads when you open it and when you press **Reload**.
+
+To see only one pod, one version or the database, click on it in the tree of the app and choose the tab **Metrics & Logs**
+there. Its tab **Summary** has links to the logs and the CPU of the same pods in Grafana.
 
 ## The whole team: Grafana
 
@@ -64,11 +70,15 @@ to do.
 ## Vulnerabilities
 
 Trivy scans each image that runs once a day, and a new image within some minutes. The tab **Metrics & Logs** lists the
-critical and high findings with the package, the installed version and the version that fixes it. Of an image it shows
-the 50 most urgent; the counts are complete.
+critical and high findings with the package, the installed version and the version that fixes it. Tick **medium** to see
+those too. Of an image it lists the 50 most urgent and 40 medium ones; the counts are complete.
 
 A finding does not stop your app. To fix one, merge the open pull request of Renovate, or update the library or the base
 image, and release. **No fix yet** means that no fixed version of the package exists: look again later.
+
+**Secrets in the image** lists files that look like they contain a password, a token or a key. The value is not shown
+anywhere. The image is public, so make a new secret first, then remove the old one from the image and release. How an app
+gets a secret: [Secrets](access.md#secrets).
 
 ## Cost
 

@@ -22,7 +22,7 @@ What you see depends on your team. A person is in one team.
 | Pipeline: promote, retry, abort | own team | all |
 | Approve a change of prod in `gitops` | own team | no, unless also in the team |
 | Grafana: metrics, logs, cost | own team | all |
-| Alerts | own team, in the dashboard **Team** | all, and can silence them |
+| Alerts | own team, in the dashboard **Team** and in Argo CD | all, and can silence them |
 | Write a secret | no | yes |
 
 Somebody who leaves a team loses its data in Grafana within an hour.
