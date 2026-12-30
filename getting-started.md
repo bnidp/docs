@@ -4,15 +4,15 @@ This page takes you from nothing to a team with a first app in staging.
 
 ## 1. Ask for a team
 
-Create a ticket of the type `Platform: new team` in the Jira project of the platform. Fill in the name of the team,
-a description and its members, one person per line:
+In Jira, choose **Create**, the project of the platform and the type `Platform: new team`. The summary is free text. The
+form asks for the name of the team, a description and its members, one person per line:
 
 ```text
 carol, Carol Example, carol-gh, @Carol
 ```
 
-That is the name for sign-in, the display name, the GitHub login (or `-`), and a mention of the Jira account. You can
-name a first app in the same ticket.
+That is the name for sign-in, the display name, the GitHub login (or `-`), and a mention of the Jira account. For a
+first app in the same ticket, open the whole form with the icon at the top right of the dialog.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/request-dark.svg">
@@ -21,9 +21,6 @@ name a first app in the same ticket.
 
 The service answers on the ticket. If a field is wrong, correct it, and the service reads the ticket again. A new team
 needs the approval of the platform team. When all is ready, the ticket has the links and is closed.
-
-An installation without Jira uses
-[forms on GitHub](https://github.com/bnidp/platform/blob/main/docs/onboarding.md) instead.
 
 ## 2. Sign in
 
