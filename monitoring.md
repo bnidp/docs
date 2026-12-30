@@ -15,7 +15,7 @@ environment, for the last hour up to 7 days:
 
 - requests, errors, duration, CPU, memory and restarts
 - logs and events
-- vulnerabilities of the image that runs
+- vulnerabilities of the image that runs, each critical and high one by name
 - cost
 
 The tab loads when you open it and when you press **Reload**.
@@ -63,8 +63,12 @@ to do.
 
 ## Vulnerabilities
 
-Trivy scans each image that runs once a day. A finding does not stop your app. To fix one, merge the open pull request
-of Renovate, or update the library or the base image, and release.
+Trivy scans each image that runs once a day, and a new image within some minutes. The tab **Metrics & Logs** lists the
+critical and high findings with the package, the installed version and the version that fixes it. Of an image it shows
+the 50 most urgent; the counts are complete.
+
+A finding does not stop your app. To fix one, merge the open pull request of Renovate, or update the library or the base
+image, and release. **No fix yet** means that no fixed version of the package exists: look again later.
 
 ## Cost
 
