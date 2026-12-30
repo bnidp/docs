@@ -23,8 +23,8 @@ environment, in five views:
 
 Choose a time from the last hour up to 7 days. A view loads when you open it and when you press **Reload**.
 
-To see only one pod, one version or the database, click on it in the tree of the app and choose the tab **Metrics & Logs**
-there. Its tab **Summary** has links to the logs and the CPU of the same pods in Grafana.
+To see only one pod, one version or the database, click on it in the tree of the app and choose the tab **Metrics &
+Logs** there. Its tab **Summary** has links to the logs and the CPU of the same pods in Grafana.
 
 ## The whole team: Grafana
 
@@ -43,7 +43,19 @@ For questions of your own, use **Explore** with the data source `Metrics` or `Lo
 | `{kubernetes.pod_namespace="shop-prod"} kubernetes.app:="orders"` | logs of an app |
 | `{source="events"} type:=Warning` | warnings of Kubernetes |
 
-Dashboards come from Git. What you make in the browser is not kept.
+### Dashboards and alerts of your own
+
+Your team has a place of its own in Grafana, which other teams cannot see. The dashboard **Team** and the data sources
+are the same for everybody and come from Git. Admins of the team add what they like next to them:
+
+- **Dashboards and folders.** Choose **New** under Dashboards, and the data source `Metrics` or `Logs`. To change
+  **Team**, save a copy under another name.
+- **Alert rules**, under Alerting. Choose the data source `Metrics for alerts`: a rule runs when nobody is there, and
+  `Metrics` answers only to a person. A rule runs at most once a minute.
+
+An alert of your own shows in Grafana and goes nowhere: this lab sends no messages.
+
+All of it is backed up. When a team leaves the platform, its place is deleted, and stays in the backup for 14 days.
 
 ## Metrics of your own
 
@@ -77,8 +89,8 @@ A finding does not stop your app. To fix one, merge the open pull request of Ren
 image, and release. **No fix yet** means that no fixed version of the package exists: look again later.
 
 **Secrets in the image** lists files that look like they contain a password, a token or a key. The value is not shown
-anywhere. The image is public, so make a new secret first, then remove the old one from the image and release. How an app
-gets a secret: [Secrets](access.md#secrets).
+anywhere. The image is public, so make a new secret first, then remove the old one from the image and release. How an
+app gets a secret: [Secrets](access.md#secrets).
 
 ## Cost
 

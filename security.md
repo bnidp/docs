@@ -9,7 +9,7 @@ This page shows what the platform signs, checks and refuses, so you know why a c
 | Pull request of an app | lint, tests, known vulnerabilities, licences, a render of `deploy/`, and a test of the image |
 | Release | the tag must be on `main`. A critical vulnerability that has a fix stops the release. Then the image is signed |
 | Change of `gitops` | only Kargo can change a version. The image must have the signature for exactly this app, version and commit |
-| Prod | the version was in staging, and a member of the owning team approves |
+| Prod | the version was in staging, and an admin of the owning team approves |
 | Start of a pod | the cluster checks the signature again, in staging and prod |
 | Running image | scanned every day |
 

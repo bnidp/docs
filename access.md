@@ -11,21 +11,29 @@ Argo CD, Kargo and Grafana all use Kanidm, at https://idm.lab.localhost. You hav
 - Without Jira, a platform admin makes a password with `mise run idm:reset-password <name>` and gives it to you in
   private.
 
-What you see depends on your team. A person is in one team.
+What you see depends on your team. A person is in one team, as an admin or a viewer.
 
 ## Who can do what
 
-| | Member of the team | Platform admin |
-|---|---|---|
-| Argo CD: see apps and logs | own team | all |
-| Argo CD: sync by hand | staging and previews of the team | all |
-| Pipeline: promote, retry, abort | own team | all |
-| Approve a change of prod in `gitops` | own team | no, unless also in the team |
-| Grafana: metrics, logs, cost | own team | all |
-| Alerts | own team, in the dashboard **Team** and in Argo CD | all, and can silence them |
-| Write a secret | no | yes |
+| | Viewer of the team | Admin of the team | Platform admin |
+|---|---|---|---|
+| Argo CD: see apps and logs | own team | own team | all |
+| Argo CD: sync by hand | no | staging and previews of the team | all |
+| Pipeline: see it | own team | own team | all |
+| Pipeline: promote, retry, abort | no | own team | all |
+| Push to the repositories of the team, approve prod in `gitops` | no | own team | no, unless also in the team |
+| Grafana: metrics, logs, cost | own team | own team | all |
+| Grafana: save dashboards and alert rules | no | own team | all |
+| Alerts | own team, in the dashboard **Team** and in Argo CD | the same | all, and can silence them |
+| Add and remove apps in Jira | after an approval | own team | all, by approving |
+| Write a secret | no | no | yes |
 
-Somebody who leaves a team loses its data in Grafana within an hour.
+A viewer is for somebody who has to know but not to change: a product owner, support, a new colleague. To change a role,
+write `/set-role <name> <admin or viewer>` on a ticket of the team; the platform team approves it. A team keeps at
+least one admin.
+
+A new role counts when you sign in again: after a quarter of an hour at most in Argo CD and Kargo, after an hour in
+Grafana. Somebody who leaves a team is signed out of Grafana as soon as the change is released.
 
 ## Secrets
 
