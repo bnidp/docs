@@ -8,11 +8,13 @@ In Jira, choose **Create**, the project of the platform and the type `Platform: 
 form asks for the name of the team, a description and its members, one person per line:
 
 ```text
-carol, Carol Example, carol-gh, @Carol
+carol, Carol Example, admin, carol-gh, @Carol
+vic, Vic Example, viewer, -, @Vic
 ```
 
-That is the name for sign-in, the display name, the GitHub login (or `-`), and a mention of the Jira account. For a
-first app in the same ticket, open the whole form with the icon at the top right of the dialog.
+That is the name for sign-in, the display name, the role, the GitHub login (or `-`), and a mention of the Jira
+account. An admin changes what the team has, a viewer only [sees it](access.md#who-can-do-what). A team needs at least
+one admin. For a first app in the same ticket, open the whole form with the icon at the top right of the dialog.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/request-dark.svg">
@@ -38,7 +40,7 @@ Write a comment on any ticket of your team:
 /add-app cart go-app-template
 ```
 
-A member of the team needs no approval for this. You get the repository `bnidp/cart`, the label `preview` and a
+An admin of the team needs no approval for this. You get the repository `bnidp/cart`, the label `preview` and a
 pipeline. Take the template of the language your team knows:
 
 | Template | Language and framework |
@@ -74,11 +76,12 @@ Each of these is a comment of its own on a ticket of the team. There is also a t
 
 | Command | Approval |
 |---|---|
-| `/add-person dave, Dave Example, dave-gh, @Dave` | platform team |
+| `/add-person dave, Dave Example, admin, dave-gh, @Dave` | platform team |
+| `/set-role dave viewer` | platform team |
 | `/remove-person dave` | platform team |
-| `/add-app <name> <template>` | none for members, up to 20 apps |
+| `/add-app <name> <template>` | none for admins of the team, up to 20 apps |
 | `/add-app <name> existing` | platform team |
-| `/remove-app <name>` | none for members, unless apps share the repository |
+| `/remove-app <name>` | none for admins of the team, unless apps share the repository |
 | `/remove-team`, when its apps are gone | platform team |
 | `/help`, `/retry` | none |
 

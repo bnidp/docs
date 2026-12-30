@@ -64,7 +64,8 @@ mise x -- kubectl kustomize "$stage/components/<name>"
 ## Backups
 
 Databases in prod are backed up all the time, and you can restore any point of the last 14 days. Staging has this only
-with `database: {postgres: {backup: true}}`. OpenBao and Kanidm are copied once a day. Volumes of apps, previews,
+with `database: {postgres: {backup: true}}`. The database of Grafana, with the dashboards of the teams, has the same as
+prod. OpenBao and Kanidm are copied once a day. Volumes of apps, previews,
 metrics and logs have no backup.
 
 ```sh
@@ -87,6 +88,8 @@ Then set the database itself back. The app is down for about a minute:
 ```sh
 mise run db:restore shop-prod/orders 2026-12-30T14:05:00Z
 ```
+
+The database of Grafana is `grafana-system/grafana`.
 
 Each command prints the next steps, and `db:restore` also prints the time that undoes it. Details:
 [backup.md](https://github.com/bnidp/platform/blob/main/docs/backup.md).

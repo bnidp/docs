@@ -39,7 +39,7 @@ merges it when the check passes. The app is at `https://<app>-staging.lab.localh
 
 1. Open the app in Argo CD, tab **Pipeline**, and promote the version from staging to prod. You can do the same in
    Kargo.
-2. Kargo opens a pull request in `gitops`. A member of the owning team approves it, and you merge it.
+2. Kargo opens a pull request in `gitops`. An admin of the owning team approves it, and you merge it.
 3. Argo CD deploys it to `https://<app>.lab.localhost`.
 
 ## Canary
