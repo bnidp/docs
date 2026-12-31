@@ -97,4 +97,5 @@ Each command prints the next steps, and `db:restore` also prints the time that u
 ## When something is wrong
 
 Start with `mise run lab:status` and the dashboard **Platform** in Grafana. Each alert has a section in the
-[runbook](https://github.com/bnidp/platform/blob/main/docs/runbook.md).
+[runbook](https://github.com/bnidp/platform/blob/main/docs/runbook.md). If **Alerting last heard**
+at the top is red, alerting itself has stopped, and no alert means nothing.
