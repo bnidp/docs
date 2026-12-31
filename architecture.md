@@ -45,7 +45,9 @@ One file per team describes this:
 | Data | CloudNativePG | runs a PostgreSQL database for each app that asks for one |
 | | Barman Cloud plugin, keeper | back up the databases, and check the backups |
 | Monitoring | VictoriaMetrics | stores metrics for 7 days |
-| | VictoriaLogs, Fluent Bit | collect logs and events, and store them for up to 7 days |
+| | VictoriaLogs | stores logs and events for up to 7 days |
+| | VictoriaTraces | stores traces for 3 days |
+| | OpenTelemetry Collector | collects logs, events and traces |
 | | vmalert, Alertmanager | check the alert rules, and group and silence alerts |
 | | Grafana, vmauth | show dashboards; each team sees only its own data |
 | | Trivy | scans the images that run, every day |

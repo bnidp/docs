@@ -40,7 +40,7 @@ For questions of your own, use **Explore** with the data source `Metrics`, `Logs
 | Query | Finds |
 |---|---|
 | `sum by (status) (rate(http_requests_total{namespace="shop-prod",app="orders"}[5m]))` | requests per second, by status |
-| `{kubernetes.pod_namespace="shop-prod"} kubernetes.app:="orders"` | logs of an app |
+| `{k8s.namespace.name="shop-prod"} service.name:="orders-prod"` | logs of an app: `<app>-<env>`, the same name as in a trace |
 | `{source="events"} type:=Warning` | warnings of Kubernetes |
 
 ### Dashboards and alerts of your own
