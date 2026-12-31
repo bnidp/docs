@@ -81,6 +81,9 @@ git clone --depth 1 https://github.com/bnidp/platform /tmp/platform
 | `persistence` | a volume. The platform does not back it up |
 | `initContainers`, more `containers` | helpers next to the app. They run the image of the app unless you name another one |
 
+The platform sets some variables itself: the address of your database, those of the apps you call, and `OTEL_*`, which
+say where [traces](monitoring.md#traces-where-a-request-spent-its-time) go. The chart refuses them in your values.
+
 The chart refuses keys it does not know. All keys are in its
 [README](https://github.com/bnidp/platform/blob/main/charts/app/README.md) and
 [schema](https://github.com/bnidp/platform/blob/main/charts/app/values.schema.json).
@@ -94,6 +97,7 @@ The templates do all of this already, and `mise run conformance` tests it:
 - Run as a user without root rights. Only `/tmp` is writable.
 - Finish open requests after SIGTERM, then exit.
 - Write logs as JSON lines, without secrets.
+- Hand the header `traceparent` on to the apps it calls, so that they are in one trace.
 
 The full list: [Behaviour](https://github.com/bnidp/platform/blob/main/docs/contracts.md#behaviour).
 
